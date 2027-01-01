@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لِين LEEN</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7f7;color:#333;font-family:Arial,sans-serif}
+header{background:white;padding:22px;text-align:center;border-bottom:1px solid #eee}
+header h1{margin:0;font-size:30px;letter-spacing:2px}
+header p{color:#999;margin:5px}
+main{max-width:430px;margin:35px auto;padding:20px}
+.card{background:white;padding:25px;border-radius:18px;box-shadow:0 3px 18px #00000008}
+h2{text-align:center}
+input{width:100%;padding:14px;margin:8px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+button{width:100%;padding:14px;background:#333;color:white;border:0;border-radius:9px;font-size:16px;margin-top:12px}
+.switch{text-align:center;color:#777;margin-top:18px}
+.switch span{color:#333;text-decoration:underline;cursor:pointer}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<header>
+<h1>لِين LEEN</h1>
+<p>مساحتك للتواصل</p>
+</header>
+<main>
+<div class="card" id="login">
+<h2>مرحباً بعودتك 🤍</h2>
+<input id="loginUser" placeholder="اسم المستخدم">
+<input id="loginPass" type="password" placeholder="كلمة المرور">
+<button onclick="signIn()">تسجيل الدخول</button>
+<p class="switch">ليس لديك حساب؟ <span onclick="showRegister()">إنشاء حساب</span></p>
+</div>
+<div class="card hidden" id="register">
+<h2>إنشاء حساب جديد</h2>
+<input id="newName" placeholder="الاسم الظاهر">
+<input id="newUser" placeholder="اسم المستخدم">
+<input id="newPass" type="password" placeholder="كلمة المرور">
+<button onclick="signUp()">إنشاء الحساب</button>
+<p class="switch"><span onclick="showLogin()">العودة لتسجيل الدخول</span></p>
+</div>
+<div class="card hidden" id="home">
+<h2>أهلاً بك في لِين 🤍</h2>
+<p id="welcome"></p>
+<p>أصبح لديك مكانك الخاص في لِين!</p>
+<button onclick="logout()">تسجيل الخروج</button>
+</div>
+</main>
+<script>
+function showRegister(){
+login.classList.add('hidden');
+register.classList.remove('hidden');
+}
+function showLogin(){
+register.classList.add('hidden');
+login.classList.remove('hidden');
+}
+function signUp(){
+let name=newName.value.trim();
+let user=newUser.value.trim();
+let pass=newPass.value;
+if(!name||!user||!pass){alert('يرجى ملء جميع الخانات');return;}
+if(localStorage.getItem('leen_'+user)){alert('اسم المستخدم مستخدم');return;}
+localStorage.setItem('leen_'+user,JSON.stringify({name,pass}));
+alert('تم إنشاء الحساب');
+showLogin();
+}
+function signIn(){
+let user=loginUser.value.trim();
+let pass=loginPass.value;
+let data=localStorage.getItem('leen_'+user);
+if(!data){alert('الحساب غير موجود');return;}
+let account=JSON.parse(data);
+if(account.pass!==pass){alert('كلمة المرور غير صحيحة');return;}
+login.classList.add('hidden');
+home.classList.remove('hidden');
+welcome.textContent='مرحباً '+account.name;
+}
+function logout(){
+home.classList.add('hidden');
+login.classList.remove('hidden');
+}
+</script>
+</body>
+</html>
